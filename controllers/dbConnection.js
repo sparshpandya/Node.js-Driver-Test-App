@@ -1,9 +1,9 @@
 const mongoose = require("mongoose");
+require("dotenv").config();
 
 const dbConnection = async () => {
   // connecting to database
-  const connectionString =
-    "mongodb+srv://sparshpandya:ThisismyDB@cluster0.tf3y4i5.mongodb.net/";
+  const connectionString = process.env.MONGODB_URI;
 
   try {
     await mongoose.connect(connectionString);
